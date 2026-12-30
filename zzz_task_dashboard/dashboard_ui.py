@@ -51,6 +51,7 @@ from .dashboard_data import (
     collect_dashboard,
 )
 from .task_details import collect_detail_lines, has_details
+from .weekly_panel import WeeklyPanel
 
 WINDOW_TITLE = '任务完成看板'
 WINDOW_WIDTH = 860
@@ -114,6 +115,9 @@ class DashboardPanel(QWidget):
         self.instance_label = CaptionLabel('', self)
         layout.addWidget(self.instance_label)
 
+        self.weekly = WeeklyPanel(self)
+        layout.addWidget(self.weekly)
+
         self.table = TableWidget(self)
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -124,7 +128,7 @@ class DashboardPanel(QWidget):
         self.table.setTextElideMode(Qt.TextElideMode.ElideRight)
         self.table.setBorderVisible(True)
         self.table.setBorderRadius(8)
-        self.table.setMinimumHeight(320)
+        self.table.setMinimumHeight(200)
         self.table.cellClicked.connect(self._on_cell_clicked)
         layout.addWidget(self.table, 1)
 
@@ -204,6 +208,7 @@ class DashboardPanel(QWidget):
             or '没有需要在一条龙里运行的实例'
         )
 
+        self.weekly.refresh(self.ctx, data.instances)
         self.table.clear()
         self.table.clearSpans()
         self._app_id_by_row = {}

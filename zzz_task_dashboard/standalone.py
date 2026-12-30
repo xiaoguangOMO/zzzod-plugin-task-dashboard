@@ -23,9 +23,9 @@ from pathlib import Path
 
 def _prepare_paths() -> Path:
     """把一条龙的 src 与 plugins 加进 sys.path，返回一条龙根目录。"""
-    repo_root = Path(__file__).resolve().parents[2]
+    plugin_dir = Path(__file__).resolve().parent.parent
+    repo_root = next(p for p in plugin_dir.parents if (p / 'src' / 'one_dragon').is_dir())
     src_dir = repo_root / 'src'
-    plugin_dir = repo_root / 'plugins'
     for path in (str(src_dir), str(plugin_dir)):
         if path not in sys.path:
             sys.path.insert(0, path)
@@ -33,7 +33,7 @@ def _prepare_paths() -> Path:
 
 
 def main() -> int:
-    repo_root = _prepare_paths()
+    _prepare_paths()
 
     from PySide6.QtWidgets import QApplication
     from qfluentwidgets import Theme, setTheme
